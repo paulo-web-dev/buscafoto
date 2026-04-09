@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  api-facial:
+    build: .
+    container_name: api-facial
+    restart: unless-stopped
+    ports:
+      - "8000:8000" # Libera a porta 8000 para testes locais no servidor
+    volumes:
+      - ./dados:/app/dados # Salva a memória da IA aqui
+      # A LINHA MÁGICA: Liga a pasta do seu Ubuntu com a pasta da IA
+      - /var/www/unygov/public/storage/galeria/fotos:/app/fotos_galeria:ro
